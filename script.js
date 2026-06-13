@@ -6,6 +6,7 @@ const els = {
   downPaymentRatio: document.querySelector("#downPaymentRatio"),
   houseType: document.querySelector("#houseType"),
   houseCount: document.querySelector("#houseCount"),
+  loanTotalPreview: document.querySelector("#loanTotalPreview"),
   fundAmount: document.querySelector("#fundAmount"),
   fundYears: document.querySelector("#fundYears"),
   fundRateField: document.querySelector("#fundRateField"),
@@ -14,6 +15,7 @@ const els = {
   commercialRateSelect: document.querySelector("#commercialRateSelect"),
   customCommercialRate: document.querySelector("#customCommercialRate"),
   customRateField: document.querySelector("#customRateField"),
+  commercialLoanPreview: document.querySelector("#commercialLoanPreview"),
   fundAmountField: document.querySelector("#fundAmountField"),
   fundYearsField: document.querySelector("#fundYearsField"),
   apartmentNotice: document.querySelector("#apartmentNotice"),
@@ -76,6 +78,13 @@ function toYuan(wan) {
 
 function formatMoney(value) {
   return yuan.format(Number.isFinite(value) ? value : 0);
+}
+
+function formatWanAmount(value) {
+  if (!Number.isFinite(value) || value < 0) return "-";
+  const wan = value / 10000;
+  const wanText = Number.isInteger(wan) ? String(wan) : wan.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+  return `${wanText} 万元（${formatMoney(value)}）`;
 }
 
 function formatRate(rate) {
@@ -368,6 +377,17 @@ function updateRatePreviews() {
   els.commercialRatePreview.textContent = commercialRateText;
 }
 
+function updateLoanAmountPreviews() {
+  const housePrice = toYuan(els.housePrice.value);
+  const downPaymentRatio = Number(els.downPaymentRatio.value) / 100;
+  const fundAmount = els.houseType.value === "apartment" ? 0 : toYuan(els.fundAmount.value || 0);
+  const loanTotal = housePrice - housePrice * downPaymentRatio;
+  const commercialLoanTotal = loanTotal - fundAmount;
+
+  els.loanTotalPreview.value = formatWanAmount(loanTotal);
+  els.commercialLoanPreview.value = formatWanAmount(commercialLoanTotal);
+}
+
 function syncHouseType(resetRates = true) {
   const isApartment = els.houseType.value === "apartment";
   if (isApartment) els.fundAmount.value = "0";
@@ -378,6 +398,7 @@ function syncHouseType(resetRates = true) {
   els.fundRateField.hidden = isApartment;
   els.apartmentNotice.hidden = !isApartment;
   populateRateSelects(resetRates);
+  updateLoanAmountPreviews();
   updateRatePreviews();
 }
 
@@ -395,6 +416,7 @@ fillOptions();
 populateRateSelects(true);
 syncHouseType();
 syncCustomRate();
+updateLoanAmountPreviews();
 
 [els.housePrice, els.downPaymentRatio, els.houseType, els.houseCount, els.fundAmount, els.fundYears, els.fundRateSelect, els.commercialYears, els.commercialRateSelect, els.customCommercialRate]
   .forEach((control) => control.addEventListener("input", () => {
@@ -402,6 +424,7 @@ syncCustomRate();
       syncHouseType(true);
     }
     if (control === els.commercialRateSelect) syncCustomRate();
+    updateLoanAmountPreviews();
     updateRatePreviews();
     showError("");
   }));
