@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>房贷组合贷款计算器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="inputPage" class="page input-page" aria-labelledby="appTitle">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">组合贷款 · 本地计算</p>
+            <h1 id="appTitle">房贷组合贷款计算器</h1>
+          </div>
+          <div class="rate-strip" aria-label="当前自动匹配利率">
+            <div>
+              <span>公积金</span>
+              <strong id="fundRatePreview">2.60%</strong>
+            </div>
+            <div>
+              <span>商业</span>
+              <strong id="commercialRatePreview">3.05%</strong>
+            </div>
+          </div>
+        </header>
+
+        <form id="loanForm" class="calculator" novalidate>
+          <div class="form-panel">
+            <div class="section-title">
+              <span>01</span>
+              <h2>房屋信息</h2>
+            </div>
+
+            <label class="field">
+              <span class="field-label">房屋总价</span>
+              <span class="control-with-unit">
+                <input id="housePrice" type="number" min="0" step="0.01" inputmode="decimal" value="1000" />
+                <span>万元</span>
+              </span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">首付比例</span>
+              <select id="downPaymentRatio"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">房屋类型</span>
+              <select id="houseType">
+                <option value="residential">住宅</option>
+                <option value="apartment">公寓</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">房屋套数</span>
+              <select id="houseCount">
+                <option value="first">首套房</option>
+                <option value="second">第二套房</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-panel">
+            <div class="section-title">
+              <span>02</span>
+              <h2>贷款信息</h2>
+            </div>
+
+            <div id="apartmentNotice" class="notice" role="status" hidden>
+              公寓不支持住房公积金贷款，已按纯商业贷款计算
+            </div>
+
+            <label id="fundAmountField" class="field">
+              <span class="field-label">住房公积金贷款金额</span>
+              <span class="control-with-unit">
+                <input id="fundAmount" type="number" min="0" step="0.01" inputmode="decimal" value="273" />
+                <span>万元</span>
+              </span>
+            </label>
+
+            <label id="fundYearsField" class="field">
+              <span class="field-label">住房公积金贷款年限</span>
+              <select id="fundYears"></select>
+            </label>
+
+            <label id="fundRateField" class="field">
+              <span class="field-label">住房公积金贷款利率</span>
+              <select id="fundRateSelect"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">商业贷款年限</span>
+              <select id="commercialYears"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">商业贷款利率</span>
+              <select id="commercialRateSelect"></select>
+            </label>
+
+            <label id="customRateField" class="field" hidden>
+              <span class="field-label">商业贷款自定义利率</span>
+              <span class="control-with-unit">
+                <input id="customCommercialRate" type="number" min="0" step="0.001" inputmode="decimal" value="3.05" />
+                <span>%</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="action-panel">
+            <div>
+              <p class="helper-title">计算说明</p>
+              <p class="helper-copy">金额输入为万元，结果按元展示。暂不校验各地公积金最高贷款额度。</p>
+            </div>
+            <div id="errorBox" class="error-box" role="alert" hidden></div>
+            <button class="primary-action" type="submit">
+              <span>计算还款</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultPage" class="page result-page" aria-labelledby="resultTitle" hidden>
+        <header class="result-topbar">
+          <button id="backButton" class="ghost-button" type="button" aria-label="返回输入页">← 返回</button>
+          <div class="method-switch" role="tablist" aria-label="还款方式">
+            <button id="equalInstallmentTab" class="switch-button is-active" type="button" data-method="equalInstallment">等额本息</button>
+            <button id="equalPrincipalTab" class="switch-button" type="button" data-method="equalPrincipal">等额本金</button>
+          </div>
+        </header>
+
+        <div class="result-layout">
+          <aside class="result-lead">
+            <p class="eyebrow">还款结果</p>
+            <h2 id="resultTitle">组合贷款方案</h2>
+            <div id="headlinePayment" class="headline-payment"></div>
+          </aside>
+
+          <section class="overview-grid" aria-label="贷款总览指标"></section>
+        </div>
+
+        <section class="summary-section" aria-labelledby="summaryTitle">
+          <div class="section-title">
+            <span>摘要</span>
+            <h2 id="summaryTitle">贷款摘要信息</h2>
+          </div>
+          <dl id="summaryList" class="summary-list"></dl>
+        </section>
+
+        <section class="detail-section" aria-labelledby="detailTitle">
+          <div class="detail-header">
+            <div class="section-title">
+              <span>明细</span>
+              <h2 id="detailTitle">每期还款明细</h2>
+            </div>
+            <button id="toggleRowsButton" class="secondary-action" type="button" hidden>展开全部</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>期数</th>
+                  <th>还款金额</th>
+                  <th>住房公积金贷款还款金额</th>
+                  <th>商业贷款还款金额</th>
+                  <th>组合贷款利息</th>
+                  <th>剩余贷款本金</th>
+                </tr>
+              </thead>
+              <tbody id="detailRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

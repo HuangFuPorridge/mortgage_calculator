@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor and IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency folders
+node_modules/
+
+# Build and cache output
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Environment files
+.env
+.env.*
+
+# Local temporary files
+tmp/
+temp/
