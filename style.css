@@ -346,18 +346,38 @@ output {
 .floating-back-button {
   position: fixed;
   left: 50%;
-  bottom: 76px;
-  z-index: 20;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 999;
+  display: none;
   min-height: 48px;
+  width: auto;
+  max-width: calc(100vw - 32px);
   padding: 0 20px;
   border: 1px solid rgba(25, 32, 29, 0.14);
   border-radius: 999px;
+  appearance: none;
+  -webkit-appearance: none;
   color: #fff;
   background: rgba(25, 32, 29, 0.92);
   box-shadow: 0 18px 42px rgba(25, 32, 29, 0.24);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transform: translateX(-50%);
   font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.floating-back-button.is-visible {
+  display: inline-grid;
+  place-items: center;
+}
+
+body.result-mode .floating-back-button {
+  display: inline-grid;
+  place-items: center;
 }
 
 .floating-back-button:hover {
@@ -616,7 +636,7 @@ tbody tr:hover {
   }
 
   .floating-back-button {
-    bottom: 28px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     min-height: 46px;
     padding: 0 18px;
   }

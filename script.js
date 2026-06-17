@@ -447,12 +447,16 @@ els.form.addEventListener("submit", (event) => {
   renderResult();
   els.inputPage.hidden = true;
   els.resultPage.hidden = false;
+  document.body.classList.add("result-mode");
+  els.backButton.classList.add("is-visible");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 els.backButton.addEventListener("click", () => {
   els.resultPage.hidden = true;
   els.inputPage.hidden = false;
+  document.body.classList.remove("result-mode");
+  els.backButton.classList.remove("is-visible");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
