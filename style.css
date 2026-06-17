@@ -59,6 +59,19 @@ button {
   }
 }
 
+.result-page {
+  animation: fade-in 360ms ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .hero {
   min-height: 190px;
   display: grid;
@@ -288,7 +301,6 @@ output {
 
 .primary-action,
 .secondary-action,
-.ghost-button,
 .switch-button {
   min-height: 44px;
   border-radius: 8px;
@@ -317,19 +329,39 @@ output {
   top: 0;
   z-index: 5;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   padding: 12px 0;
   background: rgba(247, 248, 244, 0.92);
   backdrop-filter: blur(12px);
 }
 
-.ghost-button,
 .secondary-action {
   padding: 0 16px;
   border-color: var(--line);
   background: rgba(255, 255, 255, 0.88);
   color: var(--ink);
+}
+
+.floating-back-button {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  z-index: 20;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgba(25, 32, 29, 0.14);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(25, 32, 29, 0.92);
+  box-shadow: 0 18px 42px rgba(25, 32, 29, 0.24);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+  font-weight: 800;
+}
+
+.floating-back-button:hover {
+  background: var(--accent-dark);
 }
 
 .method-switch {
@@ -527,6 +559,7 @@ tbody tr:hover {
   .result-page {
     display: flex;
     flex-direction: column;
+    padding-bottom: 76px;
   }
 
   .hero {
@@ -572,7 +605,7 @@ tbody tr:hover {
 
   .result-topbar {
     align-items: stretch;
-    flex-direction: column;
+    justify-content: center;
     gap: 8px;
     padding: 8px 0;
   }
@@ -580,6 +613,12 @@ tbody tr:hover {
   .method-switch {
     width: 100%;
     min-width: 0;
+  }
+
+  .floating-back-button {
+    bottom: 28px;
+    min-height: 46px;
+    padding: 0 18px;
   }
 
   .result-lead {
