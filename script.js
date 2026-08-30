@@ -64,7 +64,7 @@ function fillOptions() {
   }
   els.downPaymentRatio.value = "40";
 
-  for (let i = 1; i <= 30; i += 1) {
+  for (let i = 1; i <= 40; i += 1) {
     els.fundYears.add(new Option(`${i} 年`, String(i)));
     els.commercialYears.add(new Option(`${i} 年`, String(i)));
   }
@@ -181,8 +181,8 @@ function validateInputs(inputs) {
   if (!["residential", "apartment"].includes(inputs.houseType)) return "请选择房屋类型";
   if (!["first", "second"].includes(inputs.houseCount)) return "请选择房屋套数";
   if (!Number.isFinite(inputs.fundAmount) || inputs.fundAmount < 0) return "住房公积金贷款金额必须大于等于 0";
-  if (inputs.fundYears < 1 || inputs.fundYears > 30) return "住房公积金贷款年限必须在 1-30 年之间";
-  if (inputs.commercialYears < 1 || inputs.commercialYears > 30) return "商业贷款年限必须在 1-30 年之间";
+  if (inputs.fundYears < 1 || inputs.fundYears > 40) return "住房公积金贷款年限必须在 1-40 年之间";
+  if (inputs.commercialYears < 1 || inputs.commercialYears > 40) return "商业贷款年限必须在 1-40 年之间";
   if (inputs.commercialRateChoice === "custom" && (!Number.isFinite(inputs.customRate) || inputs.customRate <= 0)) {
     return "请输入有效的商业贷款利率";
   }
